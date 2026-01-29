@@ -1,0 +1,730 @@
+{
+  "info": {
+    "_postman_id": "372ff936-0fdc-46d2-820b-d0ad5da437da",
+    "name": "Blog Api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "14943793",
+    "_collection_link": "https://go.postman.co/collection/14943793-372ff936-0fdc-46d2-820b-d0ad5da437da?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Blog",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {}
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Laravel Best Practices\",\n  \"content\": \"Here are some Laravel best practices...\",\n  \"author_id\": 1,\n  \"category_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/blogs",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "blogs"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Create Blog",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Laravel Best Practices\",\n  \"content\": \"Here are some Laravel best practices...\",\n  \"author_id\": 1,\n  \"category_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/blogs",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "blogs"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.2"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 29 Jan 2026 20:06:25 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"title\": \"Laravel Best Practices\",\n    \"content\": \"Here are some Laravel best practices...\",\n    \"author_id\": 1,\n    \"category_id\": 1,\n    \"updated_at\": \"2026-01-29T20:06:25.000000Z\",\n    \"created_at\": \"2026-01-29T20:06:25.000000Z\",\n    \"id\": 1\n}"
+        }
+      ]
+    },
+    {
+      "name": "get single blog",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/api/blogs/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "blogs",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "get single blog",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/blogs/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "blogs",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.2"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 29 Jan 2026 20:08:08 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": 1,\n    \"title\": \"Laravel Best Practices\",\n    \"content\": \"Here are some Laravel best practices...\",\n    \"author_id\": 1,\n    \"created_at\": \"2026-01-29T20:06:25.000000Z\",\n    \"updated_at\": \"2026-01-29T20:06:25.000000Z\",\n    \"category_id\": 1,\n    \"author\": {\n        \"id\": 1,\n        \"name\": \"Test User\",\n        \"email\": \"test@example.com\",\n        \"email_verified_at\": null,\n        \"created_at\": \"2026-01-29T19:51:29.000000Z\",\n        \"updated_at\": \"2026-01-29T19:51:29.000000Z\"\n    },\n    \"category\": {\n        \"id\": 1,\n        \"name\": \"Tech & Innovation\",\n        \"description\": \"Technology and innovation posts\",\n        \"created_at\": \"2026-01-29T20:00:38.000000Z\",\n        \"updated_at\": \"2026-01-29T20:04:49.000000Z\"\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "get all blogs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/api/blogs",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "blogs"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "get all blogs",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/blogs",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "blogs"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.2"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 29 Jan 2026 20:06:52 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n    {\n        \"id\": 1,\n        \"title\": \"Laravel Best Practices\",\n        \"content\": \"Here are some Laravel best practices...\",\n        \"author_id\": 1,\n        \"created_at\": \"2026-01-29T20:06:25.000000Z\",\n        \"updated_at\": \"2026-01-29T20:06:25.000000Z\",\n        \"category_id\": 1,\n        \"author\": {\n            \"id\": 1,\n            \"name\": \"Test User\",\n            \"email\": \"test@example.com\",\n            \"email_verified_at\": null,\n            \"created_at\": \"2026-01-29T19:51:29.000000Z\",\n            \"updated_at\": \"2026-01-29T19:51:29.000000Z\"\n        },\n        \"category\": {\n            \"id\": 1,\n            \"name\": \"Tech & Innovation\",\n            \"description\": \"Technology and innovation posts\",\n            \"created_at\": \"2026-01-29T20:00:38.000000Z\",\n            \"updated_at\": \"2026-01-29T20:04:49.000000Z\"\n        }\n    }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Update Blog",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Blog Title\",\n  \"content\": \"Updated content here\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/blogs/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "blogs",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Update Blog",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Blog Title\",\n  \"content\": \"Updated content here\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/blogs/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "blogs",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.2"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 29 Jan 2026 20:09:29 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": 1,\n    \"title\": \"Updated Blog Title\",\n    \"content\": \"Updated content here\",\n    \"author_id\": 1,\n    \"created_at\": \"2026-01-29T20:06:25.000000Z\",\n    \"updated_at\": \"2026-01-29T20:09:29.000000Z\",\n    \"category_id\": 1\n}"
+        }
+      ]
+    },
+    {
+      "name": "create category",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Travel\",\n  \"description\": \"Travel and adventure blogs\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/categories",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "categories"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "create category",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Travel\",\n  \"description\": \"Travel and adventure blogs\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.2"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 29 Jan 2026 20:00:38 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"name\": \"Travel\",\n    \"description\": \"Travel and adventure blogs\",\n    \"updated_at\": \"2026-01-29T20:00:38.000000Z\",\n    \"created_at\": \"2026-01-29T20:00:38.000000Z\",\n    \"id\": 1\n}"
+        }
+      ]
+    },
+    {
+      "name": "get all categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/api/categories",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "categories"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "get all categories",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.2"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 29 Jan 2026 20:01:33 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Travel\",\n        \"description\": \"Travel and adventure blogs\",\n        \"created_at\": \"2026-01-29T20:00:38.000000Z\",\n        \"updated_at\": \"2026-01-29T20:00:38.000000Z\"\n    }\n]"
+        }
+      ]
+    },
+    {
+      "name": "get single category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/api/categories/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "categories",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "get single category",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/categories/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.2"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 29 Jan 2026 20:03:13 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": 1,\n    \"name\": \"Travel\",\n    \"description\": \"Travel and adventure blogs\",\n    \"created_at\": \"2026-01-29T20:00:38.000000Z\",\n    \"updated_at\": \"2026-01-29T20:00:38.000000Z\",\n    \"blogs\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update Categories",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tech & Innovation\",\n  \"description\": \"Technology and innovation posts\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/categories/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "categories",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Update Categories",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tech & Innovation\",\n  \"description\": \"Technology and innovation posts\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/categories/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.2"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 29 Jan 2026 20:04:49 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": 1,\n    \"name\": \"Tech & Innovation\",\n    \"description\": \"Technology and innovation posts\",\n    \"created_at\": \"2026-01-29T20:00:38.000000Z\",\n    \"updated_at\": \"2026-01-29T20:04:49.000000Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete Categories",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/api/categories/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "categories",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/api/blogs/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "blogs",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url",
+      "value": ""
+    }
+  ]
+}
